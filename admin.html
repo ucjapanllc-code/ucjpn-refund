@@ -256,6 +256,9 @@ const TYPES = {
   other: ['その他', '기타'],
 };
 const HANGUL = /[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]/;
+const JAPANESE = /[\u3040-\u30ff\u3400-\u9fff]/;
+/** 内訳の項目名：日本語にハングルを添えるのは可、ハングルだけは不可（PDFを経理で使うため） */
+const hangulOnly = v => HANGUL.test(v) && !JAPANESE.test(v);
 
 const STATUSES = ['登録済', '申請済', '確認済', '振込済', '仕訳済'];
 const STATUS_KO = { '登録済': '등록됨', '申請済': '신청됨', '確認済': '확인됨', '振込済': '송금 완료', '仕訳済': '분개 완료' };
@@ -284,8 +287,8 @@ const I18N = {
     journalTitle: '仕訳（マネーフォワード登録用・PDFには出ません）', jDate: '取引日（振込日）', jDebit: '借方科目', jCredit: '貸方科目',
     jAmount: '金額', jTax: '税区分', jPartner: '取引先', jMemo: '摘要', saveJ: '仕訳を保存', markJ: '仕訳済にする',
     copied: 'コピーしました', copyFail: 'コピーできませんでした', badKey: '管理キーが違います', error: 'エラー',
-    empty: '該当する案件はありません', btnUrl: 'URLコピー', btnOpen: '確認', bdItemPh: '項目名（日本語で入力　例：申込金）', bdAmountPh: '金額',
-    errBdHangul: '内訳の項目名は日本語で入力してください（PDFに載ります）', del: '削除',
+    empty: '該当する案件はありません', btnUrl: 'URLコピー', btnOpen: '確認', bdItemPh: '項目名（日本語。必要ならハングルも　例：申込金 (신청금)）', bdAmountPh: '金額',
+    errBdHangul: '内訳の項目名に日本語を入れてください（ハングルだけでは登録できません）', del: '削除',
     errName: '契約者氏名を入力してください', errBd: '内訳を入力してください（合計が0円以下です）',
     submittedAt: '申請日時', appLang: '申請言語', langJa: '日本語', langKo: '韓国語', consent: '同意', cContent: '返金内容', cThird: '振込先指定',
     notYet: 'まだ申請されていません（振込先は未入力）',
@@ -317,8 +320,8 @@ const I18N = {
     journalTitle: '분개 (머니포워드 등록용·PDF에는 표시 안 됨)', jDate: '거래일 (송금일)', jDebit: '차변 계정', jCredit: '대변 계정',
     jAmount: '금액', jTax: '세금 구분', jPartner: '거래처', jMemo: '적요', saveJ: '분개 저장', markJ: '분개 완료로 변경',
     copied: '복사했습니다', copyFail: '복사하지 못했습니다', badKey: '관리 키가 올바르지 않습니다', error: '오류',
-    empty: '해당하는 건이 없습니다', btnUrl: 'URL 복사', btnOpen: '확인', bdItemPh: '항목명 (일본어로 입력  예: 申込金)', bdAmountPh: '금액',
-    errBdHangul: '내역 항목명은 일본어로 입력해 주세요 (PDF에 표시됩니다)', del: '삭제',
+    empty: '해당하는 건이 없습니다', btnUrl: 'URL 복사', btnOpen: '확인', bdItemPh: '항목명 (일본어. 필요하면 한글도  예: 申込金 (신청금))', bdAmountPh: '금액',
+    errBdHangul: '내역 항목명에 일본어를 넣어 주세요 (한글만으로는 등록할 수 없습니다)', del: '삭제',
     errName: '계약자 성명을 입력해 주세요', errBd: '내역을 입력해 주세요 (합계가 0엔 이하입니다)',
     submittedAt: '신청 일시', appLang: '신청 언어', langJa: '일본어', langKo: '한국어', consent: '동의', cContent: '환불 내용', cThird: '입금 계좌 지정',
     notYet: '아직 신청되지 않았습니다 (입금 계좌 미입력)',
@@ -435,7 +438,7 @@ function breakdownEditor(container, rows, onChange) {
     div.className = 'bdrow';
     div.innerHTML = `<input class="bdlabel" placeholder="${esc(t('bdItemPh'))}" value="${esc(label)}"><input inputmode="numeric" class="bdamt" placeholder="${esc(t('bdAmountPh'))}" value="${esc(amount)}" style="text-align:right"><button class="b danger" title="${esc(t('del'))}">×</button>`;
     const lbl = div.querySelector('.bdlabel');
-    const mark = () => lbl.classList.toggle('bad', HANGUL.test(lbl.value));
+    const mark = () => lbl.classList.toggle('bad', hangulOnly(lbl.value));
     lbl.addEventListener('input', mark);
     mark();
     div.querySelector('button').onclick = () => { div.remove(); onChange(); };
@@ -449,7 +452,7 @@ function breakdownEditor(container, rows, onChange) {
       label: d.querySelector('.bdlabel').value.trim(),
       amount: Math.round(Number(d.querySelector('.bdamt').value.replace(/[,¥\s]/g, '')) || 0),
     })).filter(x => x.label && x.amount),
-    hasHangul: () => Array.from(container.querySelectorAll('.bdlabel')).some(i => HANGUL.test(i.value)),
+    hasHangulOnly: () => Array.from(container.querySelectorAll('.bdlabel')).some(i => hangulOnly(i.value)),
   };
 }
 
@@ -565,7 +568,7 @@ $('#nCreate').onclick = async () => {
   };
   if ($('#nCreatedBy').tagName === 'SELECT' && !data.createdBy) return ($('#nErr').textContent = t('errStaff'));
   if (!data.contractName) return ($('#nErr').textContent = t('errName'));
-  if (nEditor.hasHangul()) return ($('#nErr').textContent = t('errBdHangul'));
+  if (nEditor.hasHangulOnly()) return ($('#nErr').textContent = t('errBdHangul'));
   if (sum(data.breakdown) <= 0) return ($('#nErr').textContent = t('errBd'));
   $('#nErr').textContent = '';
   $('#nCreate').disabled = true;
@@ -655,7 +658,7 @@ function payload() {
 
 async function saveCur(msg) {
   $('#rErr').textContent = '';
-  if (rEditor && rEditor.hasHangul()) throw new Error(t('errBdHangul'));
+  if (rEditor && rEditor.hasHangulOnly()) throw new Error(t('errBdHangul'));
   await api('updateCase', { id: cur.id, data: payload() });
   cur.amount = String(sum(cur.breakdown));
   const i = cases.findIndex(c => c.id === cur.id);
