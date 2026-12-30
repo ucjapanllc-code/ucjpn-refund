@@ -25,9 +25,10 @@
 1. Googleスプレッドシート「返金依頼管理」を作成 → 拡張機能 > Apps Script に `gas/Code.gs` を貼り付け
 2. プロジェクトの設定 > スクリプトプロパティ
    - `ADMIN_KEY`：32文字以上のランダム文字列（管理画面のログインに使う）
-   - `FORM_URL`：`https://ucjapanllc-code.github.io/ucjpn-refund/index.html`
+   - `FORM_URL`：`https://refund.ucjpn.com/index.html`
    - `PDF_FOLDER_ID`：PDF保存先のDriveフォルダID
    - `NOTIFY_EMAIL`（任意）：申請時の通知先
+   - `STAFF`：登録担当の選択肢（カンマ区切り）
 3. エディタで `setup` を1回実行して権限を承認（シート「返金依頼」が作られる）
 4. デプロイ > 新しいデプロイ > ウェブアプリ：実行ユーザー＝自分、アクセス＝全員 → URLをコピー
 5. `index.html` と `admin.html` の `GAS_URL` にURLを貼る → リポジトリ `ucjpn-refund` にpushしてPagesを有効化

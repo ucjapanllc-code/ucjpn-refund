@@ -106,7 +106,7 @@
       <span class="muted" id="counts"></span>
     </div>
     <table class="list">
-      <thead><tr><th data-i18n="thId"></th><th data-i18n="thStatus"></th><th data-i18n="thName"></th><th data-i18n="thProperty"></th><th data-i18n="thType"></th><th style="text-align:right" data-i18n="thAmount"></th><th data-i18n="thAccount"></th><th></th></tr></thead>
+      <thead><tr><th data-i18n="thId"></th><th data-i18n="caseNo"></th><th data-i18n="thStatus"></th><th data-i18n="thName"></th><th data-i18n="thProperty"></th><th data-i18n="thType"></th><th style="text-align:right" data-i18n="thAmount"></th><th data-i18n="thAccount"></th><th></th></tr></thead>
       <tbody id="listBody"></tbody>
     </table>
   </section>
@@ -116,7 +116,10 @@
     <div class="card">
       <h3 data-i18n="cardCaseInfo"></h3>
       <div class="grid">
+        <label class="f wide"><span data-i18n="asanaHint"></span><input id="nAsana" autocomplete="off" placeholder="2226キムヒョンシク(バージュアルマンション 202)"></label>
+        <div id="nAsanaMsg" style="grid-column:1/-1;margin-top:-6px;font-size:13px" hidden></div>
         <label class="f"><span data-i18n="createdBy"></span><input id="nCreatedBy"></label>
+        <label class="f"><span data-i18n="caseNo"></span><input id="nCaseNo" placeholder="2226"></label>
         <label class="f"><span data-i18n="contractNameHint"></span><input id="nContractName" placeholder="홍길동 (HONG GILDONG)"></label>
         <label class="f wide"><span data-i18n="propertyHint"></span><input id="nProperty" placeholder="サンプルマンション 302"></label>
         <label class="f"><span data-i18n="refundType"></span><select id="nType"></select></label>
@@ -163,6 +166,7 @@
           <h3 data-i18n="cardCase"></h3>
           <div class="grid">
             <label class="f"><span data-i18n="status"></span><select data-k="status" id="rStatus"></select></label>
+            <label class="f"><span data-i18n="caseNo"></span><input data-k="caseNo"></label>
             <label class="f"><span data-i18n="contractName"></span><input data-k="contractName"></label>
             <label class="f wide"><span data-i18n="property"></span><input data-k="property"></label>
             <label class="f"><span data-i18n="refundType"></span><select data-k="refundType" id="rType"></select></label>
@@ -260,9 +264,11 @@ const I18N = {
   ja: {
     title: '返金依頼 管理', navList: '案件一覧', navNew: '新規登録', keyPh: '管理キー', connect: '接続',
     demo: 'デモモード：GAS未接続のため、データはこの画面内だけで動きます（再読み込みで消えます）。',
-    allStatus: 'すべてのステータス', searchPh: '依頼番号・氏名・物件で検索', reload: '再読み込み',
+    allStatus: 'すべてのステータス', searchPh: '依頼番号・案件番号・氏名・物件で検索', reload: '再読み込み',
     thId: '依頼番号', thStatus: 'ステータス', thName: '契約者', thProperty: '物件・号室', thType: '種別', thAmount: '返金額', thAccount: '口座',
-    cardCaseInfo: '案件情報', createdBy: '登録担当', contractNameHint: '契約者氏名（ハングル・英字併記推奨）',
+    cardCaseInfo: '案件情報', caseNo: '案件番号', asanaHint: 'Asanaの案件名を貼り付け（案件番号・契約者氏名・物件名を自動入力）',
+    asanaOk: '自動入力しました。内容を確認してください', asanaNg: '読み取れませんでした。「2226氏名(物件名 号室)」の形で貼り付けるか、下の欄に直接入力してください',
+    staffPick: '選択してください', errStaff: '登録担当を選択してください', createdBy: '登録担当', contractNameHint: '契約者氏名（ハングル・英字併記推奨）',
     propertyHint: '物件名・号室（募集図面などからそのまま貼り付けOK）', refundType: '返金種別', noteHint: '社内メモ（申請者には表示されません）',
     feeTitle: '送金手数料（申請者に表示されます）', feeApplicant: '申請者負担', feeApplicantSub: '返金額から差し引く',
     feeCompany: '当社負担', feeCompanySub: '返金額をそのまま振り込む', feeNote: '国内振込・海外送金のどちらにも適用されます。',
@@ -291,9 +297,11 @@ const I18N = {
   ko: {
     title: '환불 요청 관리', navList: '건 목록', navNew: '신규 등록', keyPh: '관리 키', connect: '연결',
     demo: '데모 모드: GAS에 연결되어 있지 않아 데이터는 이 화면 안에서만 동작합니다 (새로고침하면 사라집니다).',
-    allStatus: '모든 상태', searchPh: '요청번호·이름·물건으로 검색', reload: '새로고침',
+    allStatus: '모든 상태', searchPh: '요청번호·안건 번호·이름·물건 검색', reload: '새로고침',
     thId: '요청번호', thStatus: '상태', thName: '계약자', thProperty: '물건·호실', thType: '종류', thAmount: '환불 금액', thAccount: '계좌',
-    cardCaseInfo: '건 정보', createdBy: '등록 담당', contractNameHint: '계약자 성명 (한글·영문 병기 권장)',
+    cardCaseInfo: '건 정보', caseNo: '안건 번호', asanaHint: 'Asana 안건명 붙여넣기 (안건 번호·계약자 성명·물건명 자동 입력)',
+    asanaOk: '자동 입력했습니다. 내용을 확인해 주세요', asanaNg: '읽을 수 없습니다. 「2226이름(물건명 호실)」 형식으로 붙여넣거나 아래 칸에 직접 입력해 주세요',
+    staffPick: '선택해 주세요', errStaff: '등록 담당을 선택해 주세요', createdBy: '등록 담당', contractNameHint: '계약자 성명 (한글·영문 병기 권장)',
     propertyHint: '물건명·호실 (모집 도면 등에서 그대로 붙여넣기 가능)', refundType: '환불 종류', noteHint: '사내 메모 (신청자에게는 표시되지 않음)',
     feeTitle: '송금 수수료 (신청자에게 표시됨)', feeApplicant: '신청자 부담', feeApplicantSub: '환불 금액에서 차감',
     feeCompany: '당사 부담', feeCompanySub: '환불 금액 그대로 송금', feeNote: '국내 송금·해외 송금 모두 적용됩니다.',
@@ -324,7 +332,7 @@ let lang = 'ko';
 const t = (k, v) => { let x = (I18N[lang][k] != null ? I18N[lang][k] : k); if (v) Object.keys(v).forEach(n => { x = x.replace('{' + n + '}', v[n]); }); return x; };
 const stLabel = st => lang === 'ko' ? (STATUS_KO[st] || st) : st;
 const typeLabel = k => (TYPES[k] || [k, k])[lang === 'ko' ? 1 : 0];
-const EDIT_KEYS = ['status', 'contractName', 'property', 'refundType', 'feeBearer',
+const EDIT_KEYS = ['status', 'caseNo', 'contractName', 'property', 'refundType', 'feeBearer',
   'accountCountry', 'holderIsContractor', 'accountHolder', 'bankName', 'branchName', 'accountType', 'accountNumber',
   'swift', 'postalCode', 'address', 'email', 'birthDate', 'internalNote', 'paidAt',
   'jDate', 'jDebit', 'jCredit', 'jAmount', 'jTax', 'jPartner', 'jMemo'];
@@ -388,7 +396,7 @@ async function demoApi(action, p) {
     return btoa(unescape(encodeURIComponent(JSON.stringify(pub)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   };
   const withUrl = c => Object.assign({}, c, { url: location.href.replace(/admin\.html.*$/, 'index.html') + '#demo=' + demoHash(c) });
-  if (action === 'listCases') return { ok: true, cases: demoDb.map(withUrl) };
+  if (action === 'listCases') return { ok: true, cases: demoDb.map(withUrl), staff: ['担当A', '担当B'] };
   if (action === 'createCase') {
     const d = today().replace(/-/g, '');
     const id = 'R' + d + '-' + ('0' + (demoDb.filter(c => c.id.startsWith('R' + d)).length + 1)).slice(-2);
@@ -451,9 +459,10 @@ async function loadList() {
   try {
     const r = await api('listCases');
     cases = r.cases || [];
+    fillStaff(r.staff || []);
     renderList();
   } catch (e) {
-    $('#listBody').innerHTML = `<tr><td colspan="8" class="err">${esc(e.message)}</td></tr>`;
+    $('#listBody').innerHTML = `<tr><td colspan="9" class="err">${esc(e.message)}</td></tr>`;
   }
 }
 
@@ -461,11 +470,12 @@ function renderList() {
   const f = $('#fStatus').value;
   const q = $('#fQuery').value.trim().toLowerCase();
   const rows = cases
-    .filter(c => (!f || c.status === f) && (!q || [c.id, c.contractName, c.property].join(' ').toLowerCase().includes(q)))
+    .filter(c => (!f || c.status === f) && (!q || [c.id, c.caseNo, c.contractName, c.property].join(' ').toLowerCase().includes(q)))
     .sort((a, b) => String(b.id).localeCompare(String(a.id)));
   $('#listBody').innerHTML = rows.map(c => `
     <tr>
       <td>${esc(c.id)}</td>
+      <td>${esc(c.caseNo)}</td>
       <td><span class="badge s-${esc(c.status)}">${esc(stLabel(c.status))}</span></td>
       <td>${esc(c.contractName)}</td>
       <td>${esc(c.property)}</td>
@@ -476,7 +486,7 @@ function renderList() {
         ${c.status === '登録済' ? `<button class="b" data-act="url" data-id="${esc(c.id)}">${esc(t('btnUrl'))}</button>` : ''}
         <button class="b ${c.status === '申請済' ? 'primary' : ''}" data-act="open" data-id="${esc(c.id)}">${esc(t('btnOpen'))}</button>
       </td>
-    </tr>`).join('') || `<tr><td colspan="8" class="muted">${esc(t('empty'))}</td></tr>`;
+    </tr>`).join('') || `<tr><td colspan="9" class="muted">${esc(t('empty'))}</td></tr>`;
   const cnt = STATUSES.map(s => `${stLabel(s)} ${cases.filter(c => c.status === s).length}`).join(' ／ ');
   $('#counts').textContent = cnt;
 }
@@ -491,10 +501,48 @@ $('#listBody').addEventListener('click', e => {
 
 /* ---------- 新規登録 ---------- */
 
+/** 登録担当の選択肢（GASのスクリプトプロパティ STAFF）。未設定のときは自由入力のまま */
+function fillStaff(list) {
+  const old = $('#nCreatedBy');
+  if (!list.length) return;
+  const v = old.value || local('ucjpnRefundStaff') || '';
+  const sel = document.createElement('select');
+  sel.id = 'nCreatedBy';
+  sel.innerHTML = '<option value="" data-i18n="staffPick"></option>' + list.map(n => '<option value="' + esc(n) + '">' + esc(n) + '</option>').join('');
+  sel.options[0].textContent = t('staffPick');
+  sel.value = list.includes(v) ? v : '';
+  old.replaceWith(sel);
+}
+
+/** Asanaの案件名「2226キムヒョンシク(バージュアルマンション 202)」を分解。先頭の絵文字・「旧」「PET」等は無視、「2395,96」のような複数番号も可 */
+function parseAsana(text) {
+  const m = String(text || '').trim().match(/^\D*?(\d{3,5}(?:\s*[,，、]\s*\d{1,5})*)\s*([^\d\s(（][^(（]*?)\s*[(（]([\s\S]+)[)）]\s*$/);
+  if (!m) return null;
+  const property = m[3].replace(/\s+/g, ' ').trim();
+  return property ? { caseNo: m[1].replace(/\s/g, '').replace(/[，、]/g, ','), contractName: m[2].trim(), property } : null;
+}
+
+function onAsana() {
+  const v = $('#nAsana').value.trim();
+  const msg = $('#nAsanaMsg');
+  const p = parseAsana(v);
+  msg.hidden = !v;
+  msg.className = p ? 'ok' : 'err';
+  msg.dataset.i18n = p ? 'asanaOk' : 'asanaNg';
+  msg.textContent = t(msg.dataset.i18n);
+  if (!p) return;
+  $('#nCaseNo').value = p.caseNo;
+  $('#nContractName').value = p.contractName;
+  $('#nProperty').value = p.property;
+}
+$('#nAsana').addEventListener('input', onAsana);
+
 let nEditor;
 function resetNew() {
-  ['nContractName', 'nProperty', 'nNote'].forEach(id => { $('#' + id).value = ''; });
+  $('#nAsanaMsg').hidden = true;
+  ['nAsana', 'nCaseNo', 'nContractName', 'nProperty', 'nNote'].forEach(id => { $('#' + id).value = ''; });
   $('#nCreatedBy').value = local('ucjpnRefundStaff') || '';
+  if ($('#nCreatedBy').selectedIndex === -1) $('#nCreatedBy').value = '';
   $('#nType').value = 'contract_cancel';
   document.querySelector('input[name=nFee][value=applicant]').checked = true;
   nEditor = breakdownEditor($('#nBreakdown'), [], () => { $('#nTotal').textContent = yen(sum(nEditor.read())); });
@@ -511,10 +559,11 @@ $('#nAddRow').onclick = () => nEditor.add();
 $('#nCreate').onclick = async () => {
   const data = {
     createdBy: $('#nCreatedBy').value.trim(), contractName: $('#nContractName').value.trim(),
-    property: $('#nProperty').value.trim(),
+    property: $('#nProperty').value.trim(), caseNo: $('#nCaseNo').value.trim(),
     refundType: $('#nType').value, internalNote: $('#nNote').value.trim(),
     feeBearer: document.querySelector('input[name=nFee]:checked').value, breakdown: nEditor.read(),
   };
+  if ($('#nCreatedBy').tagName === 'SELECT' && !data.createdBy) return ($('#nErr').textContent = t('errStaff'));
   if (!data.contractName) return ($('#nErr').textContent = t('errName'));
   if (nEditor.hasHangul()) return ($('#nErr').textContent = t('errBdHangul'));
   if (sum(data.breakdown) <= 0) return ($('#nErr').textContent = t('errBd'));
@@ -523,7 +572,7 @@ $('#nCreate').onclick = async () => {
   try {
     local('ucjpnRefundStaff', data.createdBy);
     const r = await api('createCase', { data });
-    $('#nResId').textContent = r.id + '（' + data.contractName + ' / ' + yen(sum(data.breakdown)) + '）';
+    $('#nResId').textContent = r.id + '（' + (data.caseNo ? data.caseNo + ' ' : '') + data.contractName + ' / ' + yen(sum(data.breakdown)) + '）';
     $('#nResUrl').value = r.url;
     $('#nMsg').value = kakaoMessage(data.contractName.replace(/\s*\(.*\)\s*$/, ''), r.url);
     $('#nResult').hidden = false;
@@ -787,7 +836,7 @@ function applyI18n() {
     r.querySelector('button').title = t('del');
   });
   if (cases.length) renderList();
-  else if (!DEMO && !store('ucjpnRefundKey')) $('#listBody').innerHTML = `<tr><td colspan="8" class="muted">${esc(t('keyPrompt'))}</td></tr>`;
+  else if (!DEMO && !store('ucjpnRefundKey')) $('#listBody').innerHTML = `<tr><td colspan="9" class="muted">${esc(t('keyPrompt'))}</td></tr>`;
   if (cur) {
     refreshHeader();
     if (cur.agreedAmount) $('#rAmountWarn').textContent = t('amountWarn', { a: yen(cur.agreedAmount) });
@@ -818,7 +867,7 @@ function init() {
     try { await api('ping'); toast(t('connected')); loadList(); } catch (e) { toast(e.message); }
   };
   if (store('ucjpnRefundKey')) loadList();
-  else $('#listBody').innerHTML = `<tr><td colspan="8" class="muted">${esc(t('keyPrompt'))}</td></tr>`;
+  else $('#listBody').innerHTML = `<tr><td colspan="9" class="muted">${esc(t('keyPrompt'))}</td></tr>`;
 }
 init();
 </script>
