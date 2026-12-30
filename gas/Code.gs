@@ -7,6 +7,7 @@
  *   FORM_URL       申請者フォーム(index.html)の公開URL
  *   PDF_FOLDER_ID  返金依頼書PDFを保存するDriveフォルダのID
  *   NOTIFY_EMAIL   （任意）申請があったときに通知するメールアドレス
+ *   STAFF          登録担当の選択肢（カンマ区切り）
  */
 
 const SHEET_NAME = '返金依頼';
@@ -27,6 +28,7 @@ const COLS = [
   ['jDate', '仕訳:取引日'], ['jDebit', '仕訳:借方科目'], ['jCredit', '仕訳:貸方科目'], ['jAmount', '仕訳:金額'],
   ['jTax', '仕訳:税区分'], ['jPartner', '仕訳:取引先'], ['jMemo', '仕訳:摘要'],
   ['updatedAt', '更新日時'],
+  ['caseNo', '案件番号'], // 列は必ず末尾に追加する（既存データの列がずれるため）
 ];
 const KEYS = COLS.map(c => c[0]);
 
@@ -204,7 +206,7 @@ function createCase_(d) {
       refundType: str('refundType'),
       breakdownJson: JSON.stringify(breakdown), amount,
       feeBearer: d.feeBearer === 'company' ? 'company' : 'applicant',
-      internalNote: str('internalNote'), updatedAt: now_(),
+      internalNote: str('internalNote'), caseNo: str('caseNo'), updatedAt: now_(),
     };
     writeRow_(sheet_().getLastRow() + 1, c);
     return { ok: true, id, url: formUrl_(token) };
@@ -214,8 +216,11 @@ function createCase_(d) {
 }
 
 function listCases_() {
+  const staff = (PropertiesService.getScriptProperties().getProperty('STAFF') || '')
+    .split(/[,，、\n]/).map(s => s.trim()).filter(Boolean);
   return {
     ok: true,
+    staff,
     cases: readAll_().map(r => {
       const o = Object.assign({}, r);
       delete o._row;
@@ -279,6 +284,11 @@ function sheet_() {
     sh.getRange(1, 1, 1, COLS.length).setValues([COLS.map(c => c[1])]).setFontWeight('bold');
     sh.setFrozenRows(1);
   }
+  // 項目が増えたときに、既存シートへ列と見出しを補う
+  const lack = COLS.length - sh.getMaxColumns();
+  if (lack > 0) sh.insertColumnsAfter(sh.getMaxColumns(), lack);
+  const head = sh.getRange(1, COLS.length);
+  if (!head.getValue()) head.setValue(COLS[COLS.length - 1][1]).setFontWeight('bold');
   return sh;
 }
 
